@@ -34,6 +34,7 @@ uint8_t f1=0,f2=0,f3=0;
 /* Private function prototypes -----------------------------------------------*/
 static void ethernet_link_status_updated(struct netif *netif);
 static void Ethernet_Link_Periodic_Handle(struct netif *netif);
+extern void mjpeg_server_init(void);
 /* ETH Variables initialization ----------------------------------------------*/
 void Error_Handler(void);
 
@@ -75,6 +76,7 @@ void MX_LWIP_Init(void)
 
 /* USER CODE BEGIN 3 */
 	net_web_init(&gnetif);
+	mjpeg_server_init();
 /* USER CODE END 3 */
 }
 
