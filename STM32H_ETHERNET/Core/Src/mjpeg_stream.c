@@ -25,7 +25,7 @@ typedef struct {
 static mjpeg_client_t mjpeg_client;
 
 //static uint32_t mjpeg_frame_count = 0;
-static uint32_t mjpeg_last_log_tick = 0;
+//static uint32_t mjpeg_last_log_tick = 0;
 
 //static uint32_t mjpeg_fps_to_delay_ms(void)
 //{
