@@ -24,23 +24,23 @@ typedef struct {
 
 static mjpeg_client_t mjpeg_client;
 
-static uint32_t mjpeg_frame_count = 0;
+//static uint32_t mjpeg_frame_count = 0;
 static uint32_t mjpeg_last_log_tick = 0;
 
-static uint32_t mjpeg_fps_to_delay_ms(void)
-{
-  const net_config_t *cfg = net_get_config();
-
-  switch (cfg->fps)
-  {
-    case CAM_FPS_1:  return 1000;
-    case CAM_FPS_3:  return 333;
-    case CAM_FPS_5:  return 200;
-    case CAM_FPS_10: return 100;
-    case CAM_FPS_15: return 66;
-    default:         return 200;
-  }
-}
+//static uint32_t mjpeg_fps_to_delay_ms(void)
+//{
+//  const net_config_t *cfg = net_get_config();
+//
+//  switch (cfg->fps)
+//  {
+//    case CAM_FPS_1:  return 1000;
+//    case CAM_FPS_3:  return 333;
+//    case CAM_FPS_5:  return 200;
+//    case CAM_FPS_10: return 100;
+//    case CAM_FPS_15: return 66;
+//    default:         return 200;
+//  }
+//}
 
 static void mjpeg_try_send(struct tcp_pcb *tpcb)
 {
@@ -111,7 +111,7 @@ static void mjpeg_try_send(struct tcp_pcb *tpcb)
   if (!mjpeg_client.sending_header && (mjpeg_client.off >= mjpeg_client.len))
   {
     mjpeg_client.waiting = 1;
-    mjpeg_client.next_send_tick = HAL_GetTick() + mjpeg_fps_to_delay_ms();
+    mjpeg_client.next_send_tick = HAL_GetTick() + 50;
   }
 }
 
@@ -130,14 +130,14 @@ static err_t mjpeg_sent(void *arg, struct tcp_pcb *tpcb, u16_t len)
 
 static void mjpeg_send_next_frame(struct tcp_pcb *tpcb)
 {
-  mjpeg_frame_count++;
+  //mjpeg_frame_count++;
 
-  if ((HAL_GetTick() - mjpeg_last_log_tick) >= 1000)
-  {
-    printf("MJPEG: frames_last_1s=%lu\r\n", (unsigned long)mjpeg_frame_count);
-    mjpeg_frame_count = 0;
-    mjpeg_last_log_tick = HAL_GetTick();
-  }
+//  if ((HAL_GetTick() - mjpeg_last_log_tick) >= 1000)
+//  {
+//	  printf("MJPEG: frames_last_1s=%lu\r\n", (unsigned long)mjpeg_frame_count);
+//	  mjpeg_frame_count = 0;
+//	  mjpeg_last_log_tick = HAL_GetTick();
+//  }
 
   mjpeg_client.header_len = (uint16_t)snprintf(mjpeg_client.header_buf, sizeof(mjpeg_client.header_buf),
     "--frame\r\n"
