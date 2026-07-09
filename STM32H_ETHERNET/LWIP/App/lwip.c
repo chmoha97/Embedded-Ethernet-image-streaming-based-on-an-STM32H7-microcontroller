@@ -35,6 +35,7 @@ uint8_t f1=0,f2=0,f3=0;
 static void ethernet_link_status_updated(struct netif *netif);
 static void Ethernet_Link_Periodic_Handle(struct netif *netif);
 extern void mjpeg_server_init(void);
+extern void mjpeg_server_poll(void);
 /* ETH Variables initialization ----------------------------------------------*/
 void Error_Handler(void);
 
@@ -76,7 +77,7 @@ void MX_LWIP_Init(void)
 
 /* USER CODE BEGIN 3 */
 	net_web_init(&gnetif);
-	//mjpeg_server_init();
+	mjpeg_server_init();
 /* USER CODE END 3 */
 }
 
@@ -133,6 +134,7 @@ void MX_LWIP_Process(void)
 
 /* USER CODE BEGIN 4_3 */
   net_web_poll(&gnetif);
+  mjpeg_server_poll();
 /* USER CODE END 4_3 */
 }
 

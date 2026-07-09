@@ -115,6 +115,7 @@
 #define PBUF_POOL_BUFSIZE       1524
 
 #define TCP_WND                 (4 * TCP_MSS)
+#define MEMP_NUM_SYS_TIMEOUT       8
 /* USER CODE END 1 */
 
 #ifdef __cplusplus
