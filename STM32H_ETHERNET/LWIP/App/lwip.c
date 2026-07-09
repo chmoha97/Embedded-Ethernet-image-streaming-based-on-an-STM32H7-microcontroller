@@ -76,7 +76,7 @@ void MX_LWIP_Init(void)
 
 /* USER CODE BEGIN 3 */
 	net_web_init(&gnetif);
-	mjpeg_server_init();
+	//mjpeg_server_init();
 /* USER CODE END 3 */
 }
 

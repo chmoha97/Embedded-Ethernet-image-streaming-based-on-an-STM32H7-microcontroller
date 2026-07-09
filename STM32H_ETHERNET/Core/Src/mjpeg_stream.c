@@ -4,7 +4,8 @@
 #include <string.h>
 
 static struct tcp_pcb *mjpeg_listen_pcb;
-
+static void mjpeg_err(void *arg, err_t err);
+static void mjpeg_send_next_frame(struct tcp_pcb *tpcb);
 #define MJPEG_TXBUF_SIZE 512
 
 typedef struct {
@@ -60,9 +61,7 @@ static void mjpeg_try_send(struct tcp_pcb *tpcb)
 static err_t mjpeg_sent(void *arg, struct tcp_pcb *tpcb, u16_t len)
 {
   LWIP_UNUSED_ARG(arg);
-
-  printf("MJPEG: sent ack len=%u off=%lu total=%lu\r\n",
-         len, mjpeg_client.off, mjpeg_client.len);
+  LWIP_UNUSED_ARG(len);
 
   if (mjpeg_client.off < mjpeg_client.len)
   {
@@ -70,51 +69,60 @@ static err_t mjpeg_sent(void *arg, struct tcp_pcb *tpcb, u16_t len)
   }
   else
   {
-    printf("MJPEG: closing after frame (etape 3)\r\n");
-    tcp_arg(tpcb, NULL);
-    tcp_sent(tpcb, NULL);
-    tcp_close(tpcb);
+    printf("MJPEG: frame complete, sending next boundary+frame\r\n");
+    mjpeg_send_next_frame(tpcb);
   }
 
   return ERR_OK;
 }
 
-static err_t mjpeg_accept(void *arg, struct tcp_pcb *newpcb, err_t err)
+static void mjpeg_send_next_frame(struct tcp_pcb *tpcb)
 {
-  static char full_buf[MJPEG_TXBUF_SIZE];
-  int hdr_len;
+  char frame_header[128];
+  int frame_header_len;
 
-  LWIP_UNUSED_ARG(arg);
-  LWIP_UNUSED_ARG(err);
-
-  printf("MJPEG: client connected\r\n");
-
-  hdr_len = snprintf(full_buf, sizeof(full_buf),
-    "HTTP/1.1 200 OK\r\n"
-    "Content-Type: multipart/x-mixed-replace; boundary=frame\r\n"
-    "Cache-Control: no-cache\r\n"
-    "\r\n"
+  frame_header_len = snprintf(frame_header, sizeof(frame_header),
     "--frame\r\n"
     "Content-Type: image/jpeg\r\n"
     "Content-Length: %u\r\n"
     "\r\n",
     demo_jpeg_len);
 
-  /* On envoie d'abord l'entete + boundary via tcp_write direct (petit, tient toujours) */
-  tcp_write(newpcb, full_buf, (u16_t)hdr_len, TCP_WRITE_FLAG_COPY);
+  tcp_write(tpcb, frame_header, (u16_t)frame_header_len, TCP_WRITE_FLAG_COPY);
 
-  /* Puis on prepare l'envoi progressif de l'image via le mecanisme tcp_sent */
   mjpeg_client.data = demo_jpeg;
   mjpeg_client.len = demo_jpeg_len;
   mjpeg_client.off = 0;
 
+  mjpeg_try_send(tpcb);
+}
+
+static void mjpeg_err(void *arg, err_t err)
+{
+  LWIP_UNUSED_ARG(arg);
+  printf("MJPEG: connection closed/error err=%d\r\n", err);
+}
+
+static err_t mjpeg_accept(void *arg, struct tcp_pcb *newpcb, err_t err)
+{
+  static const char header[] =
+    "HTTP/1.1 200 OK\r\n"
+    "Content-Type: multipart/x-mixed-replace; boundary=frame\r\n"
+    "Cache-Control: no-cache\r\n"
+    "\r\n";
+
+  LWIP_UNUSED_ARG(arg);
+  LWIP_UNUSED_ARG(err);
+
+  printf("MJPEG: client connected\r\n");
+
+  tcp_write(newpcb, header, sizeof(header) - 1, TCP_WRITE_FLAG_COPY);
+
   tcp_arg(newpcb, NULL);
   tcp_sent(newpcb, mjpeg_sent);
+  tcp_err(newpcb, mjpeg_err);   /* <-- ICI, juste après tcp_sent() */
 
-  printf("MJPEG: sending frame len=%u sndbuf=%u\r\n",
-         demo_jpeg_len, tcp_sndbuf(newpcb));
-
-  mjpeg_try_send(newpcb);
+  mjpeg_send_next_frame(newpcb);
 
   return ERR_OK;
 }

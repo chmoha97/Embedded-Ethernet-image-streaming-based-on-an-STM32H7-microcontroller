@@ -73,7 +73,7 @@ static void net_apply_dhcp(struct netif *netif)
 #if LWIP_DHCP
     dhcp_start(netif);
 #endif
-    printf("NET: DHCP restart requested\r\n");
+    printf("NET: DHCP start requested\r\n");
   } else {
     printf("NET: link down, DHCP not started\r\n");
   }
@@ -277,25 +277,25 @@ static void http_try_send(struct tcp_pcb *tpcb)
       break;
     }
 
-    printf("HTTP: tcp_write=0 off=%u len=%u sndbuf=%u\r\n",
-           http_tx_off, chunk, snd);
+//    printf("HTTP: tcp_write=0 off=%u len=%u sndbuf=%u\r\n",
+//           http_tx_off, chunk, snd);
 
     http_tx_off = (u16_t)(http_tx_off + chunk);
   }
 
   tcp_output(tpcb);
 
-  if (http_tx_off >= http_tx_len)
-  {
-    printf("HTTP: page fully queued\r\n");
-  }
+//  if (http_tx_off >= http_tx_len)
+//  {
+//    printf("HTTP: page fully queued\r\n");
+//  }
 }
 
 static err_t http_sent(void *arg, struct tcp_pcb *tpcb, u16_t len)
 {
   LWIP_UNUSED_ARG(arg);
 
-  printf("HTTP: sent ack len=%u off=%u total=%u\r\n", len, http_tx_off, http_tx_len);
+  //printf("HTTP: sent ack len=%u off=%u total=%u\r\n", len, http_tx_off, http_tx_len);
 
   if (http_tx_off < http_tx_len)
   {
@@ -425,7 +425,7 @@ static void http_send_home(struct tcp_pcb *tpcb)
   tcp_arg(tpcb, NULL);
   tcp_sent(tpcb, http_sent);
 
-  printf("HTTP: page len=%u\r\n", http_tx_len);
+  //printf("HTTP: page len=%u\r\n", http_tx_len);
 
   http_try_send(tpcb);
 }
