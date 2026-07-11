@@ -24,24 +24,24 @@ typedef struct {
 
 static mjpeg_client_t mjpeg_client;
 
-//static uint32_t mjpeg_frame_count = 0;
+static uint32_t mjpeg_frame_count = 0;
 //static uint32_t mjpeg_last_log_tick = 0;
 
-//static uint32_t mjpeg_fps_to_delay_ms(void)
-//{
-//  const net_config_t *cfg = net_get_config();
-//
-//  switch (cfg->fps)
-//  {
-//    case CAM_FPS_1:  return 1000;
-//    case CAM_FPS_3:  return 333;
-//    case CAM_FPS_5:  return 200;
-//    case CAM_FPS_10: return 100;
-//    case CAM_FPS_15: return 66;
-//    default:         return 200;
-//  }
-//}
+/*static uint32_t mjpeg_fps_to_delay_ms(void)
+{
+  const net_config_t *cfg = net_get_config();
 
+  switch (cfg->fps)
+  {
+    case CAM_FPS_1:  return 1000;
+    case CAM_FPS_3:  return 333;
+    case CAM_FPS_5:  return 200;
+    case CAM_FPS_10: return 100;
+    case CAM_FPS_15: return 66;
+    default:         return 200;
+  }
+}
+*/
 static void mjpeg_try_send(struct tcp_pcb *tpcb)
 {
   err_t err;
@@ -119,7 +119,8 @@ static err_t mjpeg_sent(void *arg, struct tcp_pcb *tpcb, u16_t len)
 {
   LWIP_UNUSED_ARG(arg);
   LWIP_UNUSED_ARG(len);
-
+  printf("MJPEG: sent ack len=%u off=%lu total=%lu\r\n",
+           len, mjpeg_client.off, mjpeg_client.len);
   if (mjpeg_client.sending_header || (mjpeg_client.off < mjpeg_client.len))
   {
     mjpeg_try_send(tpcb);
@@ -130,15 +131,15 @@ static err_t mjpeg_sent(void *arg, struct tcp_pcb *tpcb, u16_t len)
 
 static void mjpeg_send_next_frame(struct tcp_pcb *tpcb)
 {
-  //mjpeg_frame_count++;
+  mjpeg_frame_count++;
 
-//  if ((HAL_GetTick() - mjpeg_last_log_tick) >= 1000)
-//  {
-//	  printf("MJPEG: frames_last_1s=%lu\r\n", (unsigned long)mjpeg_frame_count);
-//	  mjpeg_frame_count = 0;
-//	  mjpeg_last_log_tick = HAL_GetTick();
-//  }
-
+  /*if ((HAL_GetTick() - mjpeg_last_log_tick) >= 1000)
+  {
+    printf("MJPEG: frames_last_1s=%lu\r\n", (unsigned long)mjpeg_frame_count);
+    mjpeg_frame_count = 0;
+    mjpeg_last_log_tick = HAL_GetTick();
+  }
+   */
   mjpeg_client.header_len = (uint16_t)snprintf(mjpeg_client.header_buf, sizeof(mjpeg_client.header_buf),
     "--frame\r\n"
     "Content-Type: image/jpeg\r\n"
@@ -223,6 +224,8 @@ static err_t mjpeg_accept(void *arg, struct tcp_pcb *newpcb, err_t err)
   tcp_arg(newpcb, newpcb);
   tcp_sent(newpcb, mjpeg_sent);
   tcp_err(newpcb, mjpeg_err);
+  printf("MJPEG: sending frame len=%u sndbuf=%u\r\n",
+           demo_jpeg_len, tcp_sndbuf(newpcb));
   tcp_recv(newpcb, mjpeg_recv);   /* <-- ajout obligatoire */
   mjpeg_send_next_frame(newpcb);
 
