@@ -59,8 +59,7 @@
 #define SYS_LIGHTWEIGHT_PROT 0
 /*----- Value in opt.h for MEM_ALIGNMENT: 1 -----*/
 #define MEM_ALIGNMENT 4
-/*----- Default Value for MEM_SIZE: 1600 ---*/
-#define MEM_SIZE 131048
+
 /*----- Default Value for H7 devices: 0x30004000 -----*/
 #define LWIP_RAM_HEAP_POINTER 0x30002000
 /*----- Value supported for H7 devices: 1 -----*/
@@ -69,8 +68,7 @@
 #define LWIP_ETHERNET 1
 /*----- Value in opt.h for LWIP_DNS_SECURE: (LWIP_DNS_SECURE_RAND_XID | LWIP_DNS_SECURE_NO_MULTIPLE_OUTSTANDING | LWIP_DNS_SECURE_RAND_SRC_PORT) -*/
 #define LWIP_DNS_SECURE 7
-/*----- Value in opt.h for TCP_SND_QUEUELEN: (4*TCP_SND_BUF + (TCP_MSS - 1))/TCP_MSS -----*/
-//#define TCP_SND_QUEUELEN 16
+
 /*----- Value in opt.h for TCP_SNDLOWAT: LWIP_MIN(LWIP_MAX(((TCP_SND_BUF)/2), (2 * TCP_MSS) + 1), (TCP_SND_BUF) - 1) -*/
 #define TCP_SNDLOWAT 1071
 /*----- Value in opt.h for TCP_SNDQUEUELOWAT: LWIP_MAX(TCP_SND_QUEUELEN)/2, 5) -*/
@@ -106,16 +104,15 @@
 /*-----------------------------------------------------------------------------*/
 /* USER CODE BEGIN 1 */
 #define TCP_MSS                 1460
-#define TCP_SND_BUF             (4 * TCP_MSS)
-#define TCP_SND_QUEUELEN        ((4 * TCP_SND_BUF) / TCP_MSS)
-
-#define MEMP_NUM_TCP_SEG        32
+#define TCP_SND_BUF             64240      /* 44 * TCP_MSS, max sûr sous la limite u16_t 65535 */
+#define TCP_WND                 23360      /* 16 * TCP_MSS, suffisant pour réception HTTP GET */
+#define TCP_SND_QUEUELEN        177        /* (4 * TCP_SND_BUF) / TCP_MSS + 1 */
+#define MEMP_NUM_TCP_SEG        177        /* égal à TCP_SND_QUEUELEN */
 #define MEMP_NUM_PBUF           32
 #define PBUF_POOL_SIZE          32
 #define PBUF_POOL_BUFSIZE       1524
-
-#define TCP_WND                 (4 * TCP_MSS)
-#define MEMP_NUM_SYS_TIMEOUT       8
+#define MEM_SIZE                200000      /* réduit en cohérence, TCP_SND_BUF plus petit */
+#define MEMP_NUM_SYS_TIMEOUT    8
 /* USER CODE END 1 */
 
 #ifdef __cplusplus

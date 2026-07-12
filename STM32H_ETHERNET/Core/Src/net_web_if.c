@@ -1,3 +1,15 @@
+/*
+ * net_web_if.c
+ *
+ * Phase 1 HTTP configuration interface.
+ * This module:
+ *  - stores the current user settings,
+ *  - serves the web configuration page,
+ *  - handles network and camera setting updates,
+ *  - applies DHCP or static IPv4 configuration through lwIP.
+ *
+ * In Phase 1, resolution and frame-rate settings are local configuration only.
+ */
 #include "net_web_if.h"
 #include "lwip/dhcp.h"
 #include "lwip/tcp.h"
@@ -7,6 +19,7 @@
 #include "main.h"
 #include "lwip/ip4_addr.h"
 
+/* Current user configuration used by the web page and network control logic. */
 static net_config_t net_cfg;
 
 static struct tcp_pcb *http_pcb = NULL;
@@ -24,10 +37,13 @@ static int camera_get_resolution(const char *req, cam_resolution_t *res);
 static int camera_get_fps(const char *req, cam_fps_t *fps);
 static const char *cam_resolution_to_string(cam_resolution_t res);
 static const char *cam_fps_to_string(cam_fps_t fps);
+
+/* Shared HTTP transmit buffer for the generated web page. */
 static char http_tx_buf[HTTP_PAGE_BUF_SIZE];
 static u16_t http_tx_len = 0;
 static u16_t http_tx_off = 0;
 
+/* Print the current IPv4 network configuration to the debug UART. */
 static void net_debug_print_config(struct netif *netif)
 {
   char ip_buf[16];
@@ -43,6 +59,7 @@ static void net_debug_print_config(struct netif *netif)
          ip_buf, mask_buf, gw_buf);
 }
 
+/* Apply the static IPv4 configuration currently stored in net_cfg. */
 static void net_apply_static(struct netif *netif)
 {
 #if LWIP_DHCP
@@ -57,6 +74,7 @@ static void net_apply_static(struct netif *netif)
   }
 }
 
+/* Switch the interface back to DHCP mode and clear the previous IPv4 address. */
 static void net_apply_dhcp(struct netif *netif)
 {
   ip4_addr_t zero = IPADDR4_INIT_BYTES(0,0,0,0);
@@ -79,10 +97,11 @@ static void net_apply_dhcp(struct netif *netif)
   }
 }
 
+/* Initialize default Phase 1 configuration and start the HTTP server. */
 void net_web_init(struct netif *netif)
 {
   http_netif = netif;
-
+  /* Default boot configuration for the demonstrator. */
   net_cfg.mode = NET_MODE_DHCP;
   net_cfg.resolution = CAM_RES_1080;
   net_cfg.fps        = CAM_FPS_5;
@@ -99,6 +118,7 @@ void net_web_init(struct netif *netif)
   http_server_init();
 }
 
+/* Change network mode and apply it immediately. */
 void net_set_mode(struct netif *netif, net_mode_t new_mode)
 {
   if (new_mode == net_cfg.mode) {
@@ -116,6 +136,9 @@ void net_set_mode(struct netif *netif, net_mode_t new_mode)
   net_debug_print_config(netif);
 }
 
+/* Periodic service function.
+ * Applies deferred mode changes and reports DHCP address acquisition once.
+*/
 void net_web_poll(struct netif *netif)
 {
   static uint8_t last_ip_valid = 0;
@@ -135,11 +158,13 @@ void net_web_poll(struct netif *netif)
   last_ip_valid = ip_valid;
 }
 
+/* Return read-only access to the current user configuration. */
 const net_config_t *net_get_config(void)
 {
   return &net_cfg;
 }
 
+/* Extract one key=value parameter from a raw HTTP GET request line. */
 static int http_get_param(const char *req, const char *key, char *out, size_t out_len)
 {
   const char *p;
@@ -164,6 +189,7 @@ static int http_get_param(const char *req, const char *key, char *out, size_t ou
   return 1;
 }
 
+/* Parse one IPv4 parameter from the HTTP request. */
 static int parse_ipv4_param(const char *req, const char *key, ip4_addr_t *addr)
 {
   char buf[20];
@@ -175,6 +201,7 @@ static int parse_ipv4_param(const char *req, const char *key, ip4_addr_t *addr)
   return ip4addr_aton(buf, addr);
 }
 
+/* Convert the "res" query parameter into the internal resolution enum. */
 static int camera_get_resolution(const char *req, cam_resolution_t *res)
 {
   char buf[16];
@@ -198,6 +225,7 @@ static int camera_get_resolution(const char *req, cam_resolution_t *res)
   return 1;
 }
 
+/* Convert the "fps" query parameter into the internal FPS enum. */
 static int camera_get_fps(const char *req, cam_fps_t *fps)
 {
   char buf[16];
@@ -223,6 +251,7 @@ static int camera_get_fps(const char *req, cam_fps_t *fps)
   return 1;
 }
 
+/* Convert internal resolution enum to a display string for the web page. */
 static const char *cam_resolution_to_string(cam_resolution_t res)
 {
   switch (res) {
@@ -234,6 +263,7 @@ static const char *cam_resolution_to_string(cam_resolution_t res)
   }
 }
 
+/* Convert internal FPS enum to a display string for the web page. */
 static const char *cam_fps_to_string(cam_fps_t fps)
 {
   switch (fps) {
@@ -246,6 +276,7 @@ static const char *cam_fps_to_string(cam_fps_t fps)
   }
 }
 
+/* Queue the generated HTTP response page into the lwIP TCP send buffer. */
 static void http_try_send(struct tcp_pcb *tpcb)
 {
   err_t err;
@@ -291,6 +322,9 @@ static void http_try_send(struct tcp_pcb *tpcb)
 //  }
 }
 
+/* Continue sending the web page after TCP acknowledgements.
+ * Once the full page is sent, close the HTTP connection.
+ */
 static err_t http_sent(void *arg, struct tcp_pcb *tpcb, u16_t len)
 {
   LWIP_UNUSED_ARG(arg);
@@ -312,6 +346,10 @@ static err_t http_sent(void *arg, struct tcp_pcb *tpcb, u16_t len)
   return ERR_OK;
 }
 
+/* Build and send the main configuration page.
+ * The page shows current network state, current camera settings,
+ * and provides simple forms to update them.
+*/
 static void http_send_home(struct tcp_pcb *tpcb)
 {
   const net_config_t *cfg = net_get_config();
@@ -430,6 +468,12 @@ static void http_send_home(struct tcp_pcb *tpcb)
   http_try_send(tpcb);
 }
 
+/* Handle one HTTP request.
+ * Supported routes:
+ *   /                  -> show configuration page
+ *   /apply_network?... -> switch DHCP/static and update IPv4 settings
+ *   /apply_camera?...  -> update local camera demo settings
+ */
 static err_t http_recv(void *arg, struct tcp_pcb *tpcb, struct pbuf *p, err_t err)
 {
   char req[256];
@@ -456,6 +500,7 @@ static err_t http_recv(void *arg, struct tcp_pcb *tpcb, struct pbuf *p, err_t er
     if (strstr(req, "mode=dhcp") != NULL) {
       printf("HTTP: apply_network DHCP\r\n");
 
+      /* Defer actual network mode change to the poll function. */
       requested_mode = NET_MODE_DHCP;
       pending_mode_change = 1;
 
@@ -484,6 +529,7 @@ static err_t http_recv(void *arg, struct tcp_pcb *tpcb, struct pbuf *p, err_t er
           parse_ipv4_param(req, "mask=", &new_mask) &&
           parse_ipv4_param(req, "gw=", &new_gw)) {
 
+    	/* Update stored static IPv4 settings before applying them. */
         ip4_addr_copy(net_cfg.ip, new_ip);
         ip4_addr_copy(net_cfg.netmask, new_mask);
         ip4_addr_copy(net_cfg.gw, new_gw);
@@ -542,6 +588,7 @@ static err_t http_recv(void *arg, struct tcp_pcb *tpcb, struct pbuf *p, err_t er
     if (camera_get_resolution(req, &new_res) &&
         camera_get_fps(req, &new_fps)) {
 
+      /* Phase 1 requirement: update settings locally only. */
       net_cfg.resolution = new_res;
       net_cfg.fps        = new_fps;
 
@@ -586,6 +633,7 @@ static err_t http_recv(void *arg, struct tcp_pcb *tpcb, struct pbuf *p, err_t er
   return ERR_OK;
 }
 
+/* Accept one new HTTP connection and install the receive callback. */
 static err_t http_accept(void *arg, struct tcp_pcb *newpcb, err_t err)
 {
   LWIP_UNUSED_ARG(arg);
@@ -595,6 +643,7 @@ static err_t http_accept(void *arg, struct tcp_pcb *newpcb, err_t err)
   return ERR_OK;
 }
 
+/* Create and start the basic HTTP server on port 80. */
 static void http_server_init(void)
 {
   http_pcb = tcp_new();
