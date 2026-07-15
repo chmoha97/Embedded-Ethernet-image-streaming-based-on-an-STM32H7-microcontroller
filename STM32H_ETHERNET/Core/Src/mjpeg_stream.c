@@ -55,24 +55,6 @@ static mjpeg_client_t mjpeg_client;
  * Simple frame counter for debug/metrics.
  * Can be used to log the number of frames sent per second.
  */
-static uint32_t mjpeg_frame_count = 0;
-//static uint32_t mjpeg_last_log_tick = 0;
-
-/*static uint32_t mjpeg_fps_to_delay_ms(void)
-{
-  const net_config_t *cfg = net_get_config();
-
-  switch (cfg->fps)
-  {
-    case CAM_FPS_1:  return 1000;
-    case CAM_FPS_3:  return 333;
-    case CAM_FPS_5:  return 200;
-    case CAM_FPS_10: return 100;
-    case CAM_FPS_15: return 66;
-    default:         return 200;
-  }
-}
- */
 
 /*
  * Queue as much pending MJPEG data as possible into the lwIP TCP send buffer.
@@ -201,17 +183,6 @@ static err_t mjpeg_sent(void *arg, struct tcp_pcb *tpcb, u16_t len)
  */
 static void mjpeg_send_next_frame(struct tcp_pcb *tpcb)
 {
-	mjpeg_frame_count++;
-
-	/*
-  if ((HAL_GetTick() - mjpeg_last_log_tick) >= 1000)
-  {
-    printf("MJPEG: frames_last_1s=%lu\r\n", (unsigned long)mjpeg_frame_count);
-    mjpeg_frame_count = 0;
-    mjpeg_last_log_tick = HAL_GetTick();
-  }
-	 */
-
 	/* Build one multipart MJPEG section header for the fixed JPEG image. */
 	mjpeg_client.header_len = (uint16_t)snprintf(mjpeg_client.header_buf, sizeof(mjpeg_client.header_buf),
 			"\r\n"

@@ -26,16 +26,15 @@
 #include "lwip/sio.h"
 #endif /* MDK ARM Compiler */
 #include "ethernetif.h"
-#include "main.h"
 #include "net_web_if.h"
+
 /* USER CODE BEGIN 0 */
-uint8_t f1=0,f2=0,f3=0;
+extern void mjpeg_server_init(void);
+extern void mjpeg_server_poll(void);
 /* USER CODE END 0 */
 /* Private function prototypes -----------------------------------------------*/
 static void ethernet_link_status_updated(struct netif *netif);
 static void Ethernet_Link_Periodic_Handle(struct netif *netif);
-extern void mjpeg_server_init(void);
-extern void mjpeg_server_poll(void);
 /* ETH Variables initialization ----------------------------------------------*/
 void Error_Handler(void);
 
@@ -43,7 +42,6 @@ void Error_Handler(void);
 uint32_t DHCPfineTimer = 0;
 uint32_t DHCPcoarseTimer = 0;
 /* USER CODE BEGIN 1 */
-extern UART_HandleTypeDef huart3;
 
 /* USER CODE END 1 */
 uint32_t EthernetLinkTimer;
@@ -55,9 +53,7 @@ ip4_addr_t netmask;
 ip4_addr_t gw;
 
 /* USER CODE BEGIN 2 */
-uint8_t IP_ADDRESS[4];
-uint8_t NETMASK_ADDRESS[4];
-uint8_t GATEWAY_ADDRESS[4];
+
 /* USER CODE END 2 */
 
 /**
@@ -75,10 +71,10 @@ void MX_LWIP_Init(void)
 	netif_set_default(&gnetif);
 	netif_set_link_callback(&gnetif, ethernet_link_status_updated);
 
-/* USER CODE BEGIN 3 */
+	/* USER CODE BEGIN 3 */
 	net_web_init(&gnetif);
 	mjpeg_server_init();
-/* USER CODE END 3 */
+	/* USER CODE END 3 */
 }
 
 #ifdef USE_OBSOLETE_USER_CODE_SECTION_4

@@ -15,8 +15,6 @@
 #include "lwip/tcp.h"
 #include <string.h>
 #include <stdio.h>
-#include <stdarg.h>
-#include "main.h"
 #include "lwip/ip4_addr.h"
 
 /* Current user configuration used by the web page and network control logic. */

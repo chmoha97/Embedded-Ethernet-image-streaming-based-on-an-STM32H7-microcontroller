@@ -1751,6 +1751,6 @@ static const unsigned char demo_jpeg[] = {
   0xBD, 0xDF, 0xFF, 0xD9,
 };
 
-static const unsigned int demo_jpeg_len = 27940; //28kb
+static const unsigned int demo_jpeg_len = 27940;
 
 #endif

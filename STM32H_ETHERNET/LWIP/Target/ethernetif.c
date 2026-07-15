@@ -290,10 +290,11 @@ static err_t low_level_output(struct netif *netif, struct pbuf *p)
     /* Flush D-Cache for ce segment avant DMA */
     uint32_t addr = (uint32_t)Txbuffer[i].buffer;
     uint32_t size = Txbuffer[i].len;
-    uint32_t aligned_addr  = addr & ~0x1F;             // aligné sur 32 bytes
+    uint32_t aligned_addr  = addr & ~0x1F;             // alignÃ© sur 32 bytes
     uint32_t aligned_size  = ((addr + size + 31) & ~0x1F) - aligned_addr;
 
     SCB_CleanDCache_by_Addr((uint32_t*)aligned_addr, aligned_size);
+
     if(i>0)
     {
       Txbuffer[i-1].next = &Txbuffer[i];
