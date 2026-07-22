@@ -1,0 +1,13 @@
+following is the wiring diagram :
+
+POWER :
+
+PC -----> Micro USB/USB B ------------> NUCLEOH753ZI 
+
+ETHERNET CONNEXION : 
+
+NUCLEOH753ZI --------> RJ45 Cable -------> PC
+
+If your PC doesn't include Ethernet port gate then :
+
+NUCLEOH753ZI --------------> RJ45 CABLE ---------> ETHERNET TO USB CONVERTER ------> PC
