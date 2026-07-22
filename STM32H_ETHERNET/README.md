@@ -19,11 +19,11 @@ A short demonstration video shows:
 - Camera parameter.
 - the MJPEG image stream accessible from a web browser/VLC.
 
-[Link to demo video] : /STM32H_ETHERNET/Demonstrator/Demo.mp4 or https://youtu.be/mN0S0y3XTik
+[Link to demo video] : Demonstrator/Demo.mp4
 
 ## Hardware setup
 
-![STM32H7 Nucleo Ethernet setup](Wiring/wiring.jpg)
+![STM32H7 Nucleo Ethernet setup] in folder Wiring/wiring.jpg
 
 The board is powered over microUSB and connected via Ethernet to the local network.
 ## Project structure
