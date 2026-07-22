@@ -1,0 +1,11 @@
+../Core/Src/net_web_if.c:635:14:http_accept	1
+../Core/Src/net_web_if.c:166:12:http_get_param	9
+../Core/Src/net_web_if.c:45:13:net_debug_print_config	1
+../Core/Src/net_web_if.c:278:13:http_try_send	5
+../Core/Src/net_web_if.c:76:13:net_apply_dhcp	2
+../Core/Src/net_web_if.c:326:14:http_sent	2
+../Core/Src/net_web_if.c:475:14:http_recv	42
+../Core/Src/net_web_if.c:99:6:net_web_init	3
+../Core/Src/net_web_if.c:120:6:net_set_mode	4
+../Core/Src/net_web_if.c:140:6:net_web_poll	4
+../Core/Src/net_web_if.c:160:21:net_get_config	1

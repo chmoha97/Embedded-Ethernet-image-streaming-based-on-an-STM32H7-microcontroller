@@ -1,0 +1,7 @@
+../Core/Src/mjpeg_stream.c:69:13:mjpeg_try_send	24	static
+../Core/Src/mjpeg_stream.c:161:14:mjpeg_sent	8	static
+../Core/Src/mjpeg_stream.c:212:13:mjpeg_err	8	static
+../Core/Src/mjpeg_stream.c:228:14:mjpeg_recv	16	static
+../Core/Src/mjpeg_stream.c:267:14:mjpeg_accept	24	static
+../Core/Src/mjpeg_stream.c:316:6:mjpeg_server_poll	16	static
+../Core/Src/mjpeg_stream.c:339:6:mjpeg_server_init	8	static

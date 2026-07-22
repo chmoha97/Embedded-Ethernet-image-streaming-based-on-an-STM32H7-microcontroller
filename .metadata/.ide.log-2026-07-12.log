@@ -1,0 +1,107 @@
+2026-07-13 00:47:21,899 [INFO] WebApp:194 - Connection lost
+2026-07-13 00:47:23,081 [INFO] WebApp:191 - Connection restablished
+2026-07-13 00:47:28,753 [INFO] WebApp:194 - Connection lost
+2026-07-13 00:47:28,943 [INFO] WebApp:191 - Connection restablished
+2026-07-13 00:54:43,283 [INFO] WebApp:194 - Connection lost
+2026-07-13 00:54:44,863 [INFO] WebApp:191 - Connection restablished
+2026-07-13 00:54:47,049 [INFO] WebApp:194 - Connection lost
+2026-07-13 00:54:47,285 [INFO] WebApp:191 - Connection restablished
+2026-07-13 00:54:51,134 [INFO] WebApp:194 - Connection lost
+2026-07-13 00:54:51,364 [INFO] WebApp:191 - Connection restablished
+2026-07-13 01:10:26,787 [INFO] UtilMem:75 - End SaveConfig() Used Memory: 786395344 Bytes (1073741824)
+2026-07-13 01:10:43,565 [INFO] UtilMem:75 - End SaveConfig() Used Memory: 832006352 Bytes (1073741824)
+2026-07-13 01:10:55,553 [INFO] UtilMem:75 - End SaveConfig() Used Memory: 894398672 Bytes (1073741824)
+2026-07-13 01:10:56,668 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: RCC
+2026-07-13 01:10:56,668 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: NUCLEO-H753ZI
+2026-07-13 01:10:56,669 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: ETH
+2026-07-13 01:10:56,669 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: MEMORYMAP
+2026-07-13 01:10:56,669 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: SYS
+2026-07-13 01:10:56,669 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: NVIC
+2026-07-13 01:10:56,678 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: LWIP
+2026-07-13 01:10:56,678 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: CORTEX_M7
+2026-07-13 01:10:56,680 [INFO] BlockDiagram:2775 - set Specific Code input for plugin: GPIO
+2026-07-13 01:10:56,684 [INFO] CodeGenerator:892 - code generatio: config db path: C:\ST\STM32CubeIDE_1.15.1\STM32CubeIDE\plugins\com.st.stm32cube.common.mx_6.15.0.202507011659\\db\
+2026-07-13 01:10:56,742 [WARN] IP:2250 - CMSIS_VERSION not found: check if there is a RefParameter without a condition.
+2026-07-13 01:10:56,780 [WARN] IP:2250 - LWIP_NETIF_HOSTNAME_NAME not found: check if there is a RefParameter without a condition.
+2026-07-13 01:10:57,669 [INFO] CodeEngine:265 - oldGeneratedFile, C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\license.tmp_save
+2026-07-13 01:10:58,423 [INFO] CodeEngine:289 - Generated code: C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\license.tmp
+2026-07-13 01:10:58,863 [INFO] CodeEngine:265 - oldGeneratedFile, C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\gpio.tmp_save
+2026-07-13 01:10:59,234 [INFO] CodeEngine:289 - Generated code: C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\gpio.tmp
+2026-07-13 01:11:00,271 [INFO] CodeEngine:265 - oldGeneratedFile, C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\eth_vars.tmp_save
+2026-07-13 01:11:00,544 [INFO] CodeEngine:289 - Generated code: C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\eth_vars.tmp
+2026-07-13 01:11:00,606 [INFO] CodeEngine:265 - oldGeneratedFile, C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\eth_inc.tmp_save
+2026-07-13 01:11:00,795 [INFO] CodeEngine:289 - Generated code: C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\eth_inc.tmp
+2026-07-13 01:11:00,834 [INFO] CodeEngine:265 - oldGeneratedFile, C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\eth_HalInit.tmp_save
+2026-07-13 01:11:01,098 [INFO] CodeEngine:289 - Generated code: C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\eth_HalInit.tmp
+2026-07-13 01:11:01,113 [INFO] CodeEngine:265 - oldGeneratedFile, C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\eth_Msp.tmp_save
+2026-07-13 01:11:01,353 [INFO] CodeEngine:289 - Generated code: C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\eth_Msp.tmp
+2026-07-13 01:11:01,581 [WARN] IPConfigManager:103 - WARNING: Missing Config File for MEMORYMAP ip!!
+2026-07-13 01:11:01,583 [WARN] IP:2250 - DefaultDataRegion not found: check if there is a RefParameter without a condition.
+2026-07-13 01:11:01,935 [INFO] Middleware:1452 - No code input for Bsp Dependency
+2026-07-13 01:11:01,988 [INFO] CodeEngine:265 - oldGeneratedFile, C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\cortex.tmp_save
+2026-07-13 01:11:02,187 [INFO] CodeEngine:289 - Generated code: C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\cortex.tmp
+2026-07-13 01:11:02,214 [INFO] Middleware:1452 - No code input for Bsp Dependency
+2026-07-13 01:11:02,275 [INFO] CodeEngine:265 - oldGeneratedFile, C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\LWIP\App\lwip.c_save
+2026-07-13 01:11:02,546 [INFO] CodeEngine:289 - Generated code: C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\LWIP\App\lwip.c
+2026-07-13 01:11:02,565 [INFO] CodeEngine:265 - oldGeneratedFile, C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\LWIP\App\lwip.h_save
+2026-07-13 01:11:02,777 [INFO] CodeEngine:289 - Generated code: C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\LWIP\App\lwip.h
+2026-07-13 01:11:02,796 [INFO] CodeEngine:265 - oldGeneratedFile, C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\LWIP\Target\lwipopts.h_save
+2026-07-13 01:11:03,277 [INFO] CodeEngine:289 - Generated code: C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\LWIP\Target\lwipopts.h
+2026-07-13 01:11:03,290 [INFO] CodeEngine:265 - oldGeneratedFile, C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\LWIP\Target\ethernetif.c_save
+2026-07-13 01:11:03,525 [INFO] CodeEngine:289 - Generated code: C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\LWIP\Target\ethernetif.c
+2026-07-13 01:11:03,543 [INFO] CodeEngine:265 - oldGeneratedFile, C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\LWIP\Target\ethernetif.h_save
+2026-07-13 01:11:03,665 [INFO] CodeEngine:289 - Generated code: C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\LWIP\Target\ethernetif.h
+2026-07-13 01:11:03,704 [INFO] CodeEngine:265 - oldGeneratedFile, C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\Core\Inc\stm32h7xx_nucleo_conf.h_save
+2026-07-13 01:11:03,798 [INFO] CodeEngine:289 - Generated code: C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\Core\Inc\stm32h7xx_nucleo_conf.h
+2026-07-13 01:11:03,809 [INFO] CodeEngine:265 - oldGeneratedFile, C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\bsp_inc.tmp_save
+2026-07-13 01:11:03,943 [INFO] CodeEngine:289 - Generated code: C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\bsp_inc.tmp
+2026-07-13 01:11:03,955 [INFO] CodeEngine:265 - oldGeneratedFile, C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\bsp_common_vars.tmp_save
+2026-07-13 01:11:04,130 [INFO] CodeEngine:289 - Generated code: C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\bsp_common_vars.tmp
+2026-07-13 01:11:04,137 [INFO] CodeEngine:265 - oldGeneratedFile, C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\bsp_common_init.tmp_save
+2026-07-13 01:11:04,244 [INFO] CodeEngine:289 - Generated code: C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\bsp_common_init.tmp
+2026-07-13 01:11:04,252 [INFO] CodeEngine:265 - oldGeneratedFile, C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\bsp_common_demo_before_while.tmp_save
+2026-07-13 01:11:04,349 [INFO] CodeEngine:289 - Generated code: C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\bsp_common_demo_before_while.tmp
+2026-07-13 01:11:04,357 [INFO] CodeEngine:265 - oldGeneratedFile, C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\bsp_common_demo_inside_while.tmp_save
+2026-07-13 01:11:04,458 [INFO] CodeEngine:289 - Generated code: C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\bsp_common_demo_inside_while.tmp
+2026-07-13 01:11:04,464 [INFO] CodeEngine:265 - oldGeneratedFile, C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\bsp_common_demo_fct.tmp_save
+2026-07-13 01:11:04,560 [INFO] CodeEngine:289 - Generated code: C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\bsp_common_demo_fct.tmp
+2026-07-13 01:11:04,583 [INFO] CodeEngine:265 - oldGeneratedFile, C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\Core\Src\stm32h7xx_it.c_save
+2026-07-13 01:11:05,095 [INFO] CodeEngine:289 - Generated code: C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\Core\Src\stm32h7xx_it.c
+2026-07-13 01:11:05,167 [INFO] CodeEngine:265 - oldGeneratedFile, C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\Core\Inc\stm32h7xx_it.h_save
+2026-07-13 01:11:05,342 [INFO] CodeEngine:289 - Generated code: C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\Core\Inc\stm32h7xx_it.h
+2026-07-13 01:11:05,555 [INFO] CodeEngine:265 - oldGeneratedFile, C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\Core\Src\stm32h7xx_hal_msp.c_save
+2026-07-13 01:11:05,782 [INFO] CodeEngine:289 - Generated code: C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\Core\Src\stm32h7xx_hal_msp.c
+2026-07-13 01:11:05,796 [INFO] CodeEngine:265 - oldGeneratedFile, C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\system.tmp_save
+2026-07-13 01:11:05,934 [INFO] CodeEngine:289 - Generated code: C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\MXTmpFiles\system.tmp
+2026-07-13 01:11:05,967 [INFO] CodeEngine:321 - oldGeneratedFile, C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\Core\Inc\stm32h7xx_hal_conf.h_save
+2026-07-13 01:11:06,139 [INFO] CodeEngine:345 - Generated code: C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\Core\Inc\stm32h7xx_hal_conf.h
+2026-07-13 01:11:06,334 [INFO] CodeEngine:265 - oldGeneratedFile, C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\Core\Inc\main.h_save
+2026-07-13 01:11:06,593 [INFO] CodeEngine:289 - Generated code: C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\Core\Inc\main.h
+2026-07-13 01:11:06,607 [INFO] CodeEngine:265 - oldGeneratedFile, C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\Core\Src\main.c_save
+2026-07-13 01:11:06,863 [INFO] CodeEngine:289 - Generated code: C:\Users\Hafida\STM32CubeIDE\workspace_1.15.1\STM32H_ETHERNET\STM32H_ETHERNET\Core\Src\main.c
+2026-07-13 01:11:09,748 [INFO] ProjectBuilder:3606 - Time for Copy HAL[1] : 1907mS.
+2026-07-13 01:11:09,778 [INFO] ProjectBuilder:5216 - Project Generator version: 4.7.0-B52
+2026-07-13 01:11:10,003 [INFO] ConfigFileManager:1595 - The Die is : DIE450
+2026-07-13 01:11:17,533 [INFO] ProjectBuilder:5496 - Time for Generating toolchain IDE Files: 7748mS.
+2026-07-13 01:11:17,534 [INFO] ProjectBuilder:3463 - Time for Copy CMSIS : 1mS.
+2026-07-13 01:11:17,625 [INFO] ProjectBuilder:3463 - Time for Copy CMSIS : 0mS.
+2026-07-13 01:24:47,330 [INFO] WebApp:194 - Connection lost
+2026-07-13 01:24:47,544 [INFO] WebApp:191 - Connection restablished
+2026-07-13 01:24:50,376 [INFO] WebApp:194 - Connection lost
+2026-07-13 01:24:50,518 [INFO] WebApp:191 - Connection restablished
+2026-07-13 01:24:55,485 [INFO] WebApp:194 - Connection lost
+2026-07-13 01:24:55,610 [INFO] WebApp:191 - Connection restablished
+2026-07-13 01:29:09,884 [INFO] WebApp:194 - Connection lost
+2026-07-13 01:29:17,728 [INFO] WebApp:191 - Connection restablished
+2026-07-13 01:29:19,052 [INFO] WebApp:194 - Connection lost
+2026-07-13 01:29:19,192 [INFO] WebApp:191 - Connection restablished
+2026-07-13 01:29:23,517 [INFO] WebApp:194 - Connection lost
+2026-07-13 01:29:23,674 [INFO] WebApp:191 - Connection restablished
+2026-07-13 01:31:27,255 [INFO] WebApp:194 - Connection lost
+2026-07-13 01:31:27,410 [INFO] WebApp:191 - Connection restablished
+2026-07-13 01:31:35,486 [INFO] WebApp:194 - Connection lost
+2026-07-13 01:31:35,615 [INFO] WebApp:191 - Connection restablished
+2026-07-13 01:41:41,217 [INFO] WebApp:194 - Connection lost
+2026-07-13 01:41:53,417 [INFO] WebApp:191 - Connection restablished
+2026-07-13 02:03:44,925 [INFO] WebApp:194 - Connection lost
+2026-07-13 02:03:45,109 [INFO] WebApp:191 - Connection restablished

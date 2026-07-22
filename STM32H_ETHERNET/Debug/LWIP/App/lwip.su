@@ -1,0 +1,3 @@
+../LWIP/App/lwip.c:142:13:ethernet_link_status_updated	0	static
+../LWIP/App/lwip.c:62:6:MX_LWIP_Init	24	static
+../LWIP/App/lwip.c:118:6:MX_LWIP_Process	8	static

@@ -1,0 +1,7 @@
+../Core/Src/mjpeg_stream.c:69:13:mjpeg_try_send	16
+../Core/Src/mjpeg_stream.c:161:14:mjpeg_sent	3
+../Core/Src/mjpeg_stream.c:212:13:mjpeg_err	1
+../Core/Src/mjpeg_stream.c:228:14:mjpeg_recv	4
+../Core/Src/mjpeg_stream.c:267:14:mjpeg_accept	2
+../Core/Src/mjpeg_stream.c:316:6:mjpeg_server_poll	4
+../Core/Src/mjpeg_stream.c:339:6:mjpeg_server_init	4
